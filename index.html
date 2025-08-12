@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I Ching Dowsing Chart – Prompt Builder</title>
+  <style>
+    :root { --bg:#0b0e14; --panel:#111520; --muted:#6b7280; --ink:#e5e7eb; --accent:#8b5cf6; }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    header{padding:16px 20px;border-bottom:1px solid #1f2937;background:#0f1320}
+    header h1{margin:0;font-size:18px}
+    main{max-width:980px;margin:0 auto;padding:20px}
+    .card{background:var(--panel);border:1px solid #1f2937;border-radius:12px;padding:16px;margin-bottom:16px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input[type="text"], textarea{width:100%;padding:10px 12px;border:1px solid #374151;border-radius:10px;background:#0b0e14;color:var(--ink)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hint{color:var(--muted);font-size:12px;margin-top:6px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+    .line-btn{border:1px solid #374151;border-radius:12px;padding:10px;background:#0b0e14;cursor:pointer;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:110px}
+    .line{height:4px;width:72px;background:#e5e7eb;border-radius:2px}
+    .broken{display:flex;gap:14px}.broken .seg{height:4px;width:28px;background:#e5e7eb;border-radius:2px}
+    .xmark{width:72px;height:16px;position:relative}
+    .xmark:before,.xmark:after{content:"";position:absolute;left:0;right:0;margin:auto;top:0;bottom:0;width:72px;height:2px;background:#e5e7eb}
+    .xmark:before{transform:rotate(45deg)}.xmark:after{transform:rotate(-45deg)}
+    .pill{font-size:12px;color:#cbd5e1;border:1px solid #374151;border-radius:999px;padding:2px 8px;background:#0b0e14}
+    .picked{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{background:var(--accent);border:none;color:white;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+    button.secondary{background:#1f2937}
+    textarea#prompt{height:120px;margin-top:8px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace}
+    .small{font-size:12px;color:#cbd5e1}
+  </style>
+</head>
+<body>
+  <header><h1>I Ching Dowsing Chart → Prompt Builder (no API)</h1></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" />
+        </div>
+        <div>
+          <label for="question">Question</label>
+          <input id="question" type="text" placeholder="Type your question…" />
+        </div>
+      </div>
+      <p class="hint">Click six times below to record your dowsed lines in order (bottom → top).</p>
+      <div class="grid4">
+        <div class="line-btn" data-token="yin" title="Yin (broken)">
+          <div class="broken"><div class="seg"></div><div class="seg"></div></div>
+          <span class="pill">yin</span>
+        </div>
+        <div class="line-btn" data-token="yang" title="Yang (solid)">
+          <div class="line"></div>
+          <span class="pill">yang</span>
+        </div>
+        <div class="line-btn" data-token="yin_moving" title="Moving Yin (broken → solid)">
+          <div class="broken"><div class="seg"></div><div class="seg"></div></div>
+          <div class="xmark" aria-hidden="true"></div>
+          <span class="pill">yin_moving</span>
+        </div>
+        <div class="line-btn" data-token="yang_moving" title="Moving Yang (solid → broken)">
+          <div class="line"></div>
+          <div class="xmark" aria-hidden="true"></div>
+          <span class="pill">yang_moving</span>
+        </div>
+      </div>
+      <div id="picked" class="picked"></div>
+      <div class="controls">
+        <button id="undo" class="secondary" type="button">Undo</button>
+        <button id="reset" class="secondary" type="button">Reset</button>
+        <button id="build" type="button" disabled>Build Prompt</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <label for="prompt">Copy this and paste into ChatGPT</label>
+      <textarea id="prompt" class="mono" readonly placeholder="Your prompt will appear here after 6 clicks…"></textarea>
+      <p class="small">Format: <span class="mono">{name}+{question}+{sequence}</span>. Example: <span class="mono">Mahmoud+Will I succeed?+yin,yang,yin_moving,yan…</span></p>
+    </section>
+
+    <section class="card">
+      <label>Details (for your own notes)</label>
+      <div class="small mono" id="details"></div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
